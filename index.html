@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Durgesh | Auto Video Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 40px 20px;
+      background: rgba(0,0,0,0.6);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      color: #00f7ff;
+      text-shadow: 0 0 15px #00f7ff;
+    }
+
+    header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    .section {
+      padding: 50px 20px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    input, textarea, button {
+      width: 90%;
+      max-width: 600px;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1em;
+      display: block;
+    }
+
+    input, textarea {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff0080, #7928ca);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff0080;
+    }
+
+    .video-preview, .thumbnail-preview {
+      margin-top: 20px;
+    }
+
+    .thumbnail {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+      transition: 0.4s;
+    }
+
+    .thumbnail:hover {
+      transform: scale(1.1) rotate(1deg);
+      box-shadow: 0 0 30px #00f7ff;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      font-size: 0.9em;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Durgesh Auto Video Pro 🚀</h1>
+    <p>AI Powered Next-Level Video Creation + Portfolio</p>
+  </header>
+
+  <section class="section">
+    <div class="card">
+      <h2>🎬 Generate Video</h2>
+      <p>Enter your script or idea and let AI create a professional video with music, effects & thumbnails.</p>
+      <textarea placeholder="Type your video script or prompt here..."></textarea>
+      <button onclick="alert('⚡ AI Video Generator Backend abhi connect karna baaki hai!')">Generate Video</button>
+
+      <div class="video-preview">
+        <h3>Video Preview</h3>
+        <video width="400" controls>
+          <source src="sample.mp4" type="video/mp4">
+          Your browser does not support video tag.
+        </video>
+      </div>
+
+      <div class="thumbnail-preview">
+        <h3>Thumbnail Preview</h3>
+        <img src="https://i.ytimg.com/vi/2Vv-BfVoq4g/maxresdefault.jpg" alt="Thumbnail" class="thumbnail">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h2>👨‍💻 About Me</h2>
+      <p>Hi, I'm <b>Durgesh</b> 👋<br>
+      Passionate about AI, Next-Gen Video Creation & Web Development.<br>
+      Building futuristic projects that beat human limits 🚀</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Durgesh | Auto Video Pro. All rights reserved.
+  </footer>
+</body>
+</html>
