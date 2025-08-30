@@ -1,143 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Durgesh | Auto Video Pro</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Durgesh • AutoVideo Pro</title>
+
+  <!-- UI framework -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- Smooth reveal animations -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
   <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      color: white;
-      text-align: center;
+    :root{
+      --bg:#0b1020; --card:#0f172a; --ink:#e5e7eb; --muted:#9ca3af;
+      --brand1:#60a5fa; --brand2:#34d399; --brand3:#f59e0b;
     }
-
-    header {
-      padding: 40px 20px;
-      background: rgba(0,0,0,0.6);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    .light{
+      --bg:#f5f7fb; --card:#ffffff; --ink:#0b1020; --muted:#475569;
     }
-
-    header h1 {
-      font-size: 3em;
-      margin: 0;
-      color: #00f7ff;
-      text-shadow: 0 0 15px #00f7ff;
+    html,body{scroll-behavior:smooth}
+    body{background:var(--bg); color:var(--ink)}
+    .card{background:var(--card)}
+    .glass{backdrop-filter: blur(8px)}
+    .gradText{
+      background:linear-gradient(90deg,var(--brand2),var(--brand1)); -webkit-background-clip:text; background-clip:text; color:transparent
     }
-
-    header p {
-      font-size: 1.2em;
-      opacity: 0.9;
-    }
-
-    .section {
-      padding: 50px 20px;
-    }
-
-    .card {
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 30px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 20px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
-      backdrop-filter: blur(10px);
-    }
-
-    input, textarea, button {
-      width: 90%;
-      max-width: 600px;
-      margin: 10px auto;
-      padding: 15px;
-      border-radius: 10px;
-      border: none;
-      font-size: 1em;
-      display: block;
-    }
-
-    input, textarea {
-      background: rgba(255,255,255,0.1);
-      color: white;
-    }
-
-    button {
-      background: linear-gradient(90deg, #ff0080, #7928ca);
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 15px #ff0080;
-    }
-
-    .video-preview, .thumbnail-preview {
-      margin-top: 20px;
-    }
-
-    .thumbnail {
-      width: 300px;
-      border-radius: 15px;
-      box-shadow: 0 0 20px rgba(255,255,255,0.4);
-      transition: 0.4s;
-    }
-
-    .thumbnail:hover {
-      transform: scale(1.1) rotate(1deg);
-      box-shadow: 0 0 30px #00f7ff;
-    }
-
-    footer {
-      margin-top: 50px;
-      padding: 20px;
-      background: rgba(0,0,0,0.6);
-      font-size: 0.9em;
-      color: #aaa;
-    }
+    .glow{box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 30px 60px rgba(0,0,0,.45)}
+    .pill{border:1px solid rgba(255,255,255,.08)}
+    .btn{transition:transform .12s ease}
+    .btn:active{transform:scale(.98)}
+    .kbd{padding:.15rem .45rem;border-radius:.5rem;background:rgba(255,255,255,.08)}
+    /* Thumbnail canvas responsive */
+    #thumbCanvas{max-width:100%;height:auto}
   </style>
 </head>
-<body>
-  <header>
-    <h1>Durgesh Auto Video Pro 🚀</h1>
-    <p>AI Powered Next-Level Video Creation + Portfolio</p>
+<body class="font-sans">
+
+  <!-- NAV -->
+  <nav class="sticky top-0 z-40 glass bg-black bg-opacity-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="text-lg font-bold gradText">Durgesh • AutoVideo Pro</a>
+      <div class="flex items-center gap-3">
+        <a href="#features" class="text-sm text-gray-300 hover:text-white">Features</a>
+        <a href="#generator" class="text-sm text-gray-300 hover:text-white">Generator</a>
+        <a href="#faq" class="text-sm text-gray-300 hover:text-white">FAQ</a>
+        <button id="themeBtn" class="ml-2 btn text-sm px-3 py-1.5 rounded-lg pill text-white bg-gradient-to-r from-blue-600 to-emerald-500">Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-blue-900/40 to-transparent pointer-events-none"></div>
+    <section class="max-w-7xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10">
+      <div>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+          Turn <span class="gradText">Any Prompt</span> into
+          <span class="text-yellow-400">Cinematic Video</span>
+        </h1>
+        <p class="mt-4 text-gray-300">
+          Auto scenes • Music • Subtitles • Effects •
+          <span class="text-emerald-400">Eye-catching Thumbnails</span> — all in one click.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#generator" class="btn px-5 py-3 rounded-xl text-white bg-gradient-to-r from-indigo-600 to-blue-500 glow">Create Now</a>
+          <span class="px-4 py-3 rounded-xl pill text-sm text-gray-300">Free Demo • No Sign-up</span>
+        </div>
+      </div>
+      <div class="card glow rounded-2xl p-4">
+        <video class="w-full rounded-xl" autoplay muted loop playsinline>
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        </video>
+        <p class="text-xs text-gray-400 mt-2 text-center">Sample preview • Replace with your render later</p>
+      </div>
+    </section>
   </header>
 
-  <section class="section">
-    <div class="card">
-      <h2>🎬 Generate Video</h2>
-      <p>Enter your script or idea and let AI create a professional video with music, effects & thumbnails.</p>
-      <textarea placeholder="Type your video script or prompt here..."></textarea>
-      <button onclick="alert('⚡ AI Video Generator Backend abhi connect karna baaki hai!')">Generate Video</button>
-
-      <div class="video-preview">
-        <h3>Video Preview</h3>
-        <video width="400" controls>
-          <source src="sample.mp4" type="video/mp4">
-          Your browser does not support video tag.
-        </video>
+  <!-- FEATURES -->
+  <section id="features" class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">Why creators love <span class="gradText">AutoVideo Pro</span></h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card glow p-6 rounded-2xl">
+        <h3 class="font-semibold text-lg">⚡ Instant Script → Video</h3>
+        <p class="text-gray-400 mt-2">Auto storyboard, stock shots, transitions & pacing.</p>
       </div>
-
-      <div class="thumbnail-preview">
-        <h3>Thumbnail Preview</h3>
-        <img src="https://i.ytimg.com/vi/2Vv-BfVoq4g/maxresdefault.jpg" alt="Thumbnail" class="thumbnail">
+      <div class="card glow p-6 rounded-2xl">
+        <h3 class="font-semibold text-lg">🎶 Smart Music & SFX</h3>
+        <p class="text-gray-400 mt-2">Mood-matched background tracks & cinematic hits.</p>
+      </div>
+      <div class="card glow p-6 rounded-2xl">
+        <h3 class="font-semibold text-lg">🖼️ Viral Thumbnails</h3>
+        <p class="text-gray-400 mt-2">Bold titles, glow, badges — auto-generated & downloadable.</p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="card">
-      <h2>👨‍💻 About Me</h2>
-      <p>Hi, I'm <b>Durgesh</b> 👋<br>
-      Passionate about AI, Next-Gen Video Creation & Web Development.<br>
-      Building futuristic projects that beat human limits 🚀</p>
+  <!-- GENERATOR -->
+  <section id="generator" class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Left: Controls -->
+      <div class="card glow rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xl font-bold">📝 Prompt & Settings</h2>
+          <span class="text-xs text-gray-400">Tip: <span class="kbd">/</span> to focus</span>
+        </div>
+
+        <textarea id="prompt" rows="7" class="w-full p-4 rounded-xl bg-black bg-opacity-30 border border-white border-opacity-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Write your script or idea here (Hindi/English both). Example: Futuristic Hindi short: neon city, AI raj karta hai, 20 sec, dramatic build…"></textarea>
+
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <select id="voice" class="p-3 rounded-xl bg-black bg-opacity-30 border border-white border-opacity-10">
+            <option value="hi_female">Hindi – Female (Pihu)</option>
+            <option value="hi_male">Hindi – Male (Ayaan)</option>
+            <option value="en_female">English – Female</option>
+          </select>
+          <select id="mood" class="p-3 rounded-xl bg-black bg-opacity-30 border border-white border-opacity-10">
+            <option value="cinematic">Music: Cinematic</option>
+            <option value="dark">Music: Dark Synth</option>
+            <option value="emotional">Music: Emotional</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3 mt-4">
+          <label class="text-sm text-gray-300 flex items-center gap-2">
+            <input id="watermark" type="checkbox" class="rounded"> Add watermark (free)
+          </label>
+          <button id="genBtn" class="ml-auto btn px-5 py-2.5 rounded-xl text-white bg-gradient-to-r from-emerald-500 to-teal-500">⚡ Generate</button>
+        </div>
+
+        <p id="status" class="text-sm text-gray-400 mt-3">Status: Ready</p>
+
+        <!-- Suggestions -->
+        <div id="suggestions" class="hidden mt-6">
+          <h3 class="font-semibold mb-2">Suggested Title</h3>
+          <input id="sTitle" class="w-full p-3 rounded-xl bg-black bg-opacity-30 border border-white border-opacity-10" readonly>
+          <h3 class="font-semibold mt-4 mb-2">Suggested Hashtags</h3>
+          <textarea id="sTags" rows="2" class="w-full p-3 rounded-xl bg-black bg-opacity-30 border border-white border-opacity-10" readonly></textarea>
+        </div>
+      </div>
+
+      <!-- Right: Preview & Thumbnail -->
+      <div class="space-y-6">
+        <div class="card glow rounded-2xl p-6">
+          <h3 class="font-semibold mb-2">📹 Preview (Demo)</h3>
+          <video id="previewVideo" class="w-full rounded-xl bg-black" controls muted playsinline>
+            <source id="previewSrc" src="" type="video/mp4">
+          </video>
+          <p class="text-xs text-gray-400 mt-2">Real render connects later. For now, a sample video loads after Generate.</p>
+        </div>
+
+        <div class="card glow rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">🖼️ Auto Thumbnail</h3>
+            <div class="flex gap-2">
+              <button id="dlThumb" class="hidden btn px-3 py-1.5 rounded-lg text-sm bg-indigo-600 text-white">Download PNG</button>
+              <button id="reThumb" class="btn px-3 py-1.5 rounded-lg text-sm bg-gray-700 text-white">Regenerate</button>
+            </div>
+          </div>
+          <div class="mt-3 flex justify-center">
+            <canvas id="thumbCanvas" width="1280" height="720" class="rounded-xl"></canvas>
+          </div>
+          <p class="text-xs text-gray-400 mt-2">Tip: Use short punchy titles • High contrast • Few words.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer>
-    © 2025 Durgesh | Auto Video Pro. All rights reserved.
+  <!-- FAQ -->
+  <section id="faq" class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">FAQ</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card glow p-6 rounded-2xl">
+        <h3 class="font-semibold">Kya ye real video banata hai?</h3>
+        <p class="text-gray-400 mt-2">Ye UI demo hai. Backend (Colab/Space) jodne par yahi button se real render hoga.</p>
+      </div>
+      <div class="card glow p-6 rounded-2xl">
+        <h3 class="font-semibold">Free me kaise?</h3>
+        <p class="text-gray-400 mt-2">Open models + free tiers use kar sakte ho. Heavy use par cost aa sakti hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-gray-400 py-10">
+    © 2025 Durgesh • Built with ❤️ • <span class="text-gray-500">Demo UI (no backend linked yet)</span>
   </footer>
+
+  <script>
+    // ========== THEME ==========
+    const themeBtn = document.getElementById('themeBtn');
+    const applyTheme = (mode)=>{ document.documentElement.classList.toggle('light', mode==='light'); themeBtn.textContent = mode==='light' ? 'Dark' : 'Light'; localStorage.setItem('theme', mode); };
+    applyTheme(localStorage.getItem('theme')||'dark');
+    themeBtn.addEventListener('click', ()=>applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light'));
+
+    // ========== SUGGESTIONS ==========
+    function suggestTitleAndTags(prompt){
+      const p=(prompt||'').trim();
+      if(!p) return {title:'AI Video — Watch Now', tags:'#ai #shorts #viral'};
+      let first=p.split(/[.?!\n]/)[0].trim();
+      if(first.length>60) first=first.slice(0,57)+'...';
+      const words=(p.toLowerCase().match(/[a-zA-Z\u0900-\u097F0-9]{3,}/g)||[]);
+      const uniq=[...new Set(words)];
+      const top=uniq.slice(0,5).map(w=>'#'+w.replace(/[^a-zA-Z0-9\u0900-\u097F]/g,''));
+      return {title:first, tags:top.concat(['#reels','#shorts','#viral']).join(' ')};
+    }
+
+    // ========== THUMBNAIL ==========
+    const canvas = document.getElementById('thumbCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function roundRect(ctx,x,y,w,h,r){
+      ctx.beginPath(); ctx.moveTo(x+r,y);
+      ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+    }
+    function wrapText(ctx,text,x,y,maxWidth,lineH){
+      const words=(text||'').split(' '); let line='';
+      for(let n=0;n<words.length;n++){
+        const test=line+words[n]+' '; if(ctx.measureText(test).width>maxWidth && n>0){ ctx.fillText(line,x,y); line=words[n]+' '; y+=lineH; } else line=test;
+      } ctx.fillText(line,x,y);
+    }
+    function drawThumb({title, prompt, badge='AUTO VIDEO'}){
+      const W=canvas.width, H=canvas.height;
+      // bg
+      const g=ctx.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,'#0f172a'); g.addColorStop(.5,'#031022'); g.addColorStop(1,'#00050f');
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+      // neon blobs
+      for(let i=0;i<6;i++){
+        const rx=Math.random()*W, ry=Math.random()*H, r=250+Math.random()*400;
+        const rad=ctx.createRadialGradient(rx,ry,10,rx,ry,r);
+        rad.addColorStop(0,`rgba(${120+Math.random()*120|0},${100+Math.random()*120|0},255,0.10)`);
+        rad.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=rad; ctx.beginPath(); ctx.arc(rx,ry,r,0,Math.PI*2); ctx.fill();
+      }
+
+      // subject placeholder
+      ctx.fillStyle='rgba(255,255,255,0.05)'; roundRect(ctx,40,40,W*0.45,H-80,28); ctx.fill();
+
+      // right text
+      ctx.fillStyle='#fff'; ctx.textAlign='left';
+      ctx.font='900 86px Inter, system-ui, -apple-system, Arial';
+      wrapText(ctx,(title||'EPIC AI VIDEO').toUpperCase(), W*0.52, 180, W*0.44, 92);
+
+      ctx.font='500 30px Inter, system-ui';
+      ctx.fillStyle='rgba(255,255,255,.9)';
+      const snip=(prompt||'').length>110 ? (prompt||'').slice(0,107)+'…' : (prompt||'');
+      wrapText(ctx,snip, W*0.52, H*0.62, W*0.42, 40);
+
+      // badge
+      ctx.fillStyle='rgba(8,12,20,0.9)';
+      roundRect(ctx, W-360, H-140, 320, 86, 22); ctx.fill();
+      ctx.font='800 38px Inter'; ctx.fillStyle='#34d399'; ctx.textAlign='center';
+      ctx.fillText(badge, W-200, H-84);
+    }
+    function regenerateThumb(){
+      const p=document.getElementById('prompt').value || 'AI Video';
+      const s=suggestTitleAndTags(p);
+      drawThumb({title:s.title,prompt:p});
+      document.getElementById('dlThumb').classList.remove('hidden');
+      document.getElementById('suggestions').classList.remove('hidden');
+      document.getElementById('sTitle').value=s.title;
+      document.getElementById('sTags').value=s.tags;
+      document.getElementById('status').textContent='Thumbnail ready';
+    }
+    function downloadThumb(){
+      const a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download='thumbnail.png'; a.click();
+    }
+
+    // ========== GENERATE (demo) ==========
+    function generate(){
+      const prompt=document.getElementById('prompt').value.trim();
+      if(!prompt){ alert('Please enter a prompt/script first.'); return; }
+      document.getElementById('status').textContent='⏳ Generating… (demo: suggestions + thumbnail + sample preview)';
+      const s=suggestTitleAndTags(prompt);
+      document.getElementById('sTitle').value=s.title;
+      document.getElementById('sTags').value=s.tags;
+      document.getElementById('suggestions').classList.remove('hidden');
+      drawThumb({title:s.title,prompt:prompt});
+
+      // sample video preview
+      document.getElementById('previewSrc').src='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+      const v=document.getElementById('previewVideo'); v.load();
+
+      setTimeout(()=>{ document.getElementById('status').textContent='✅ Generated (demo). Thumbnail downloadable.'; },900);
+    }
+
+    // ========== BINDINGS ==========
+    document.getElementById('genBtn').addEventListener('click', generate);
+    document.getElementById('reThumb').addEventListener('click', regenerateThumb);
+    document.getElementById('dlThumb').addEventListener('click', downloadThumb);
+
+    // keyboard focus
+    window.addEventListener('keydown', (e)=>{ if(e.key==='/' && document.activeElement.tagName!=='TEXTAREA'){ e.preventDefault(); document.getElementById('prompt').focus(); }});
+
+    // Init
+    window.addEventListener('load', ()=>{
+      regenerateThumb();
+      if(window.ScrollReveal){
+        ScrollReveal().reveal('header h1, #features .card, #generator .card', {distance:'28px', duration:900, origin:'bottom', interval:120, easing:'ease-out'});
+      }
+    });
+  </script>
 </body>
 </html>
